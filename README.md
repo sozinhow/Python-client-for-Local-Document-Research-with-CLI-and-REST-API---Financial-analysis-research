@@ -2,6 +2,22 @@
 
 A Python client for interacting with Local Document Research (LDR) servers. Provides both command-line interface and REST API wrapper for document search and research operations.
 
+> **Note:** This project connects to a local LDR server running on the user's computer. The LDR server itself is not included in this repository and must be set up separately.
+
+## Project Background
+
+This client was developed as part of a research project exploring AI-assisted document analysis and financial data research. The project includes:
+- Automated research on financial topics (Euro, USD, Gold analysis)
+- AI-powered document search and retrieval
+- Backtesting and portfolio analysis integration
+- Multi-week development with progress tracking
+
+See the `report i did/` folder for detailed research outputs including:
+- Financial analysis reports (Euro, USD, Gold evolution)
+- AI Research Assistant Feasibility Report
+- Weekly progress reports
+- Backtesting results and visualizations
+
 ## Features
 
 ### 🔍 Fast Search
@@ -26,7 +42,8 @@ A Python client for interacting with Local Document Research (LDR) servers. Prov
 
 ### Requirements
 - Python 3.8+
-- Access to an LDR server
+- **LDR Server** running locally (not included in this repository)
+- Network access to the LDR server
 
 ### Dependencies
 
@@ -36,15 +53,19 @@ pip install -r requirements.txt
 
 ## Configuration
 
+⚠️ **Important:** Before using this client, you must configure the connection settings for your local LDR server.
+
 Edit the configuration at the top of each script:
 
 ```python
-BASE_URL = "http://192.168.168.20:5000"  # Your LDR server URL
-USERNAME = "test"                         # Your username
-PASSWORD = "test123"                      # Your password
-COLLECTION_ID = "0dec8961-8248-4c96-8056-34a8c00b0a2f"  # Collection ID
-MODEL = "qwen3:4b"                        # AI model for research
+BASE_URL = "http://192.168.168.20:5000"  # Your LDR server URL (local network)
+USERNAME = "test"                         # Your LDR username
+PASSWORD = "test123"                      # Your LDR password
+COLLECTION_ID = "0dec8961-8248-4c96-8056-34a8c00b0a2f"  # Target collection ID
+MODEL = "qwen3:4b"                        # AI model for research (must be available on server)
 ```
+
+**Security Note:** The example credentials shown above are placeholders. Replace them with your actual LDR server credentials. For production use, consider using environment variables or a separate config file instead of hardcoded credentials.
 
 ## Usage
 
